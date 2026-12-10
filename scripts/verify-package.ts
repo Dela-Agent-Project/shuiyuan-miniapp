@@ -25,7 +25,7 @@ assert.equal(metadata.license, 'GPL-3.0-only');
 assert.deepEqual(metadata.mcode, { schemaVersion: 2, miniApp: './miniapp/miniapp.json' });
 assert.ok((await readFile(join(root, plugin.icon))).byteLength > 0);
 assert.match(await readFile(join(root, 'LICENSE'), 'utf8'), /GNU GENERAL PUBLIC LICENSE/);
-assert.match(await readFile(join(root, 'NOTICE'), 'utf8'), /Chang-Yo\/shuiyuan-miniapp/);
+assert.match(await readFile(join(root, 'NOTICE'), 'utf8'), /Dela-Agent-Project\/shuiyuan-miniapp/);
 assert.ok((await readFile(join(root, 'THIRD_PARTY_NOTICES.txt'))).byteLength > 0);
 const dataDir = await mkdtemp(join(tmpdir(), 'shuiyuan-package-test-'));
 const reservation = createServer();

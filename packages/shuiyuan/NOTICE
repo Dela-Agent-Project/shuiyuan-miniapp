@@ -19,7 +19,7 @@ recorded in package-lock.json.
 
 Complete corresponding application source, build scripts, dependency lockfile
 and release tags are available alongside the installable package at:
-https://github.com/Chang-Yo/shuiyuan-miniapp
+https://github.com/Dela-Agent-Project/shuiyuan-miniapp
 For a release package, use the matching v<version> tag or its Source code archive.
 
 This is a community project, not an official MiniMax or Shuiyuan Community app.

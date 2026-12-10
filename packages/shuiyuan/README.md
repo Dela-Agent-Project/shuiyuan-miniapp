@@ -13,14 +13,14 @@
 3. 粘贴下面的**插件目录链接**，完成导入：
 
    ```text
-   https://github.com/Chang-Yo/shuiyuan-miniapp/tree/main/packages/shuiyuan
+   https://github.com/Dela-Agent-Project/shuiyuan-miniapp/tree/main/packages/shuiyuan
    ```
 
 4. 从轻应用列表打开「水源 · Shuiyuan」，或在本地会话中说「打开水源社区」。
 
 安装包已经包含页面和 Node 后端，不需要运行 `npm install`。GitHub 导入方式见 [MiniMax 官方安装说明](https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/blob/main/README.zh-CN.md#2-安装)。
 
-也可以从 [Releases](https://github.com/Chang-Yo/shuiyuan-miniapp/releases) 下载 `shuiyuan-<版本>.zip`，解压后把完整的 `shuiyuan` 文件夹复制到 MiniMax 的 `<dataDir>/plugins/` 下，保留 `.minimax-plugin` 隐藏目录，再重启客户端。默认 `<dataDir>` 是用户主目录下的 `.minimax`。更新时使用相同插件 ID `shuiyuan`，保留宿主的应用数据目录。
+也可以从 [Releases](https://github.com/Dela-Agent-Project/shuiyuan-miniapp/releases) 下载 `shuiyuan-<版本>.zip`，解压后把完整的 `shuiyuan` 文件夹复制到 MiniMax 的 `<dataDir>/plugins/` 下，保留 `.minimax-plugin` 隐藏目录，再重启客户端。默认 `<dataDir>` 是用户主目录下的 `.minimax`。更新时使用相同插件 ID `shuiyuan`，保留宿主的应用数据目录。
 
 ## 登录与授权
 
@@ -78,7 +78,7 @@ npm run verify:package
 
 ## 许可证与来源
 
-本项目按 [GNU GPL v3 only](LICENSE) 发布。完整对应源码、构建脚本和依赖锁文件都在 [本仓库](https://github.com/Chang-Yo/shuiyuan-miniapp)；每个 Release 的 `v<版本>` 标签及 Source code 下载对应同版本安装包。
+本项目按 [GNU GPL v3 only](LICENSE) 发布。完整对应源码、构建脚本和依赖锁文件都在 [本仓库](https://github.com/Dela-Agent-Project/shuiyuan-miniapp)；每个 Release 的 `v<版本>` 标签及 Source code 下载对应同版本安装包。
 
 Dela 的原有作者贡献、beautiful-ui 的 MIT 许可和 npm 依赖许可均予以保留，见 [NOTICE](NOTICE)、[LICENSES](LICENSES) 及安装包中的 `THIRD_PARTY_NOTICES.txt`。
 
