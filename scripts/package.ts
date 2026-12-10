@@ -94,5 +94,9 @@ for (const [location, entry] of Object.entries(lock.packages)) {
   if (!license) throw new Error(`Missing license text: ${dependency.name}`);
   notices.push(`\n--- ${dependency.name} ${dependency.version} ---\n\n${license}`);
 }
-await writeFile(join(destination, 'THIRD_PARTY_NOTICES.txt'), notices.join('\n'));
+// Dependency tarballs contain mixed line endings; normalize the generated document.
+await writeFile(
+  join(destination, 'THIRD_PARTY_NOTICES.txt'),
+  notices.join('\n').replace(/\r\n?/g, '\n'),
+);
 console.log(`可安装的独立成品包：${destination}`);

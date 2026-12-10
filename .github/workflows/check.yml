@@ -33,5 +33,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect generated package' }
           if ($changes) {
             $changes
+            git diff -- packages/shuiyuan/THIRD_PARTY_NOTICES.txt
             throw 'Run npm run build and npm run package, then commit the generated package.'
           }
