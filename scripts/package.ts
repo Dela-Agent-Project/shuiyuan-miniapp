@@ -45,6 +45,8 @@ await writeFile(join(destination, '.shuiyuan-package'), 'generated-by-shuiyuan-p
 for (const name of [
   '.minimax-plugin',
   'miniapp',
+  'servers.mcp.json',
+  'skills',
   'README.md',
   'LICENSE',
   'LICENSES',

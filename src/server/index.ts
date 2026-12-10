@@ -2,8 +2,11 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z, ZodError } from 'zod';
+import { createMcpHandler } from '@modelcontextprotocol/server';
+import { toNodeHandler } from '@modelcontextprotocol/node';
 import { AppError, createConnection } from './auth';
 import { createShuiyuan } from './shuiyuan';
+import { createShuiyuanMcp } from './mcp';
 import { FRAME_SCRIPT_HASH } from '../shared/frame-script';
 import type { ForumApi } from '../shared/api';
 import type { MiniAppContext } from '../shared/miniapp';
@@ -38,6 +41,20 @@ export async function start(context: MiniAppContext) {
   const signal = AbortSignal.any([context.signal, controller.signal]);
   const connection = createConnection(context.dataDir, signal);
   const shuiyuan: ForumApi = createShuiyuan(connection);
+  const metadata = JSON.parse(await readFile(join(context.pluginRoot, 'package.json'), 'utf8')) as {
+    version: string;
+  };
+  const mcp = createMcpHandler(
+    () => createShuiyuanMcp(connection, shuiyuan, metadata.version, signal),
+    {
+      maxRequestBodySize: 65536,
+      onerror: () => context.logger.warn('shuiyuan.mcp.failed'),
+    },
+  );
+  const handleMcp = toNodeHandler(mcp, {
+    maxRequestBodySize: 65536,
+    onerror: () => context.logger.warn('shuiyuan.mcp.failed'),
+  });
   const origin = `http://${context.listen.host}:${context.listen.port}`;
   const staticTypes: Record<string, string> = {
     js: 'text/javascript; charset=utf-8',
@@ -55,6 +72,12 @@ export async function start(context: MiniAppContext) {
     if (request.headers.host !== new URL(origin).host) throw new AppError('请求来源无效', 403);
     const url = new URL(request.url ?? '/', origin);
     const path = url.pathname;
+    if (path === '/mcp/shuiyuan') {
+      if (request.headers.origin && request.headers.origin !== origin)
+        throw new AppError('请求来源无效', 403);
+      response.setHeader('Cache-Control', 'no-store');
+      return handleMcp(request, response);
+    }
     if (request.method === 'POST') {
       if (
         request.headers['x-shuiyuan-request'] !== '1' ||
@@ -243,6 +266,7 @@ export async function start(context: MiniAppContext) {
       context.signal.removeEventListener('abort', onAbort);
       controller.abort();
       connection.dispose();
+      await mcp.close();
       await new Promise<void>((resolve) => {
         server.close(() => resolve());
         server.closeAllConnections();

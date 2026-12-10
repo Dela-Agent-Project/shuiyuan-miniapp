@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "shuiyuan": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:9/mcp/shuiyuan",
+      "headers": {},
+      "description": "使用水源 Mini App 已授权的账号搜索、分批阅读帖子并导出 Markdown。",
+      "timeout": 300000
+    }
+  }
+}

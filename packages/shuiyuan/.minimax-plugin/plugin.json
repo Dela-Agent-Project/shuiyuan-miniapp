@@ -2,15 +2,21 @@
   "schemaVersion": 1,
   "name": "shuiyuan",
   "displayName": "水源 · Shuiyuan",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "在 MiniMax Code 中连接水源社区，浏览、搜索和阅读帖子。",
   "author": "Chang-Yo",
   "icon": "icon-fa061fbc3296.png",
   "category": "Education",
   "exampleQueries": [
-    "打开水源社区"
+    "打开水源社区",
+    "搜索水源上的选课经验",
+    "总结这个水源帖子"
   ],
   "apps": [],
-  "mcpServers": [],
-  "skills": []
+  "mcpServers": [
+    "servers.mcp.json"
+  ],
+  "skills": [
+    "skills/shuiyuan/SKILL.md"
+  ]
 }

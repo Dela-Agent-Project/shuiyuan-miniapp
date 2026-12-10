@@ -18,9 +18,11 @@
 
 授权加密保存和 Mini App HTTP 生命周期使用本项目已有实现。原文件已被替换，没有保留另一套旧界面。
 
+0.4.0 的 MCP 操作名、输入约束、分页和楼层批量读取参考同一基线下 `src/sjtu/shuiyuan/main/agent/skill/scripts`，Skill 参考其 `SKILL.md`。移除 Dela 的 Electron 脚本入口，改用 MCP 官方 TypeScript SDK。导出保留当前 Mini App 的在线资源链接方式，不复制 Dela 的项目注册与附件下载逻辑。
+
 ## 依赖方向
 
-页面只通过 `client/api.ts` 发请求。Node 在 `server/index.ts` 验证输入，再调用水源接口。两侧只共用 `shared` 中的普通类型和少量纯函数。
+页面只通过 `client/api.ts` 发请求。Node 在 `server/index.ts` 验证输入，再调用水源接口。`server/mcp.ts` 仅接收同一个账号状态和只读业务方法，MCP 与页面共用数据缓存和授权；`server/export.ts` 负责新建本地 Markdown 文件。两侧只共用 `shared` 中的普通类型和少量纯函数。
 
 `npm run boundaries` 会拒绝 client/server 相互导入、shared 反向依赖、Electron 导入和越过 src 的相对引用。`npm run check` 包含这项检查。没有添加 Manager、通用服务框架或 Dela 模块系统。
 
@@ -42,7 +44,7 @@
 - 浏览器外部链接、HTTP 请求、DPAPI 保存替代 Electron 专用调用。
 - 工作台「添加到项目」改为全帖 Markdown 下载，当前不打包图片和附件。
 - 外站媒体、音视频、插件嵌入由原站显示。API key 不发送到外站。
-- 没有迁入 Dela 的 Agent 工具、后台抓取、设置系统和跨模块注册。
+- Dela 的七项查询与导出能力改为托管 MCP，未迁入后台抓取、设置系统和跨模块注册。
 - 旧只读授权继续可用；重新授权才申请读写权限，更新程序不会自动撤销或替换账号。
 
 ## 后续维护

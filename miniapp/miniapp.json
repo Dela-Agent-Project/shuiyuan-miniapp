@@ -13,6 +13,6 @@
     "path": "/",
     "window": { "width": 1180, "height": 800, "resizable": true }
   },
-  "mcpEndpoints": [],
+  "mcpEndpoints": [{ "server": "shuiyuan", "path": "/mcp/shuiyuan" }],
   "engines": { "mcode": ">=3.1.20" }
 }
