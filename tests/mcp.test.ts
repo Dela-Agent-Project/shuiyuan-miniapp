@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { constants, publicEncrypt } from 'node:crypto';
 import { createServer } from 'node:http';
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -155,7 +155,7 @@ test('MCP legacy HTTP client shares UI authorization, paginates, exports without
     );
     assert.equal(typeof exported.path, 'string');
     const path = exported.path as string;
-    assert.equal(dirname(dirname(path)), dir);
+    assert.equal(dirname(dirname(path)), await realpath(dir));
     const markdown = await readFile(path, 'utf8');
     assert.ok(markdown.indexOf('第 1 楼') < markdown.indexOf('第 2 楼'));
     assert.match(markdown, /https:\/\/shuiyuan.sjtu.edu.cn\/uploads\/test.png/);
