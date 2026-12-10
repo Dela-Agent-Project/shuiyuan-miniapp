@@ -1,0 +1,12 @@
+node_modules/
+.vite/
+coverage/
+*.log
+.env*
+*.local
+dev-data/
+output/
+*.dpapi
+*.dpapi.tmp
+/miniapp/client/
+/miniapp/node/

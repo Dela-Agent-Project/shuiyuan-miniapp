@@ -1,0 +1,67 @@
+import { useState } from 'react';
+import { PencilLine } from 'lucide-react';
+import { Button } from '../ui/button';
+import { cn } from '../ui/lib/cn';
+import { drawerFromRight } from '../ui/lib/motion';
+import { BindCard } from './BindCard';
+import { NewMessageDialog } from './NewMessageDialog';
+import { BookmarkList, ListHeader, NotificationList } from './PersonalLists';
+import { ShuiyuanHeader } from './ShuiyuanHeader';
+import { TopicReader, TopicReaderHeader } from './TopicReader';
+import { TopicFeed } from './TopicFeed';
+import { useShuiyuan } from './store';
+import { useShuiyuanState } from './use-shuiyuan';
+
+export function ShuiyuanView() {
+  const state = useShuiyuanState();
+  const list = useShuiyuan((state) => state.list);
+  const reading = useShuiyuan((state) => state.reading);
+  const [messageOpen, setMessageOpen] = useState(false);
+
+  if (!state.data && state.errorUpdateCount === 0) {
+    return (
+      <div className="grid h-full place-items-center text-sm text-ink-3">正在读取绑定状态…</div>
+    );
+  }
+  if (!state.data?.connected) return <BindCard />;
+
+  return (
+    <div className="flex h-full min-h-0 flex-col bg-surface">
+      {reading ? <TopicReaderHeader reading={reading} /> : <ShuiyuanHeader />}
+      <div className="relative min-h-0 flex-1">
+        {/* 信息流常驻挂载：进入阅读页后保留滚动位置，返回即时还原。 */}
+        <div inert={Boolean(reading)} className="absolute inset-0 overflow-y-auto">
+          {list.kind === 'bookmarks' ? (
+            <BookmarkList />
+          ) : list.kind === 'notifications' ? (
+            <NotificationList />
+          ) : (
+            <>
+              {list.kind === 'messages' ? (
+                <ListHeader>
+                  <Button
+                    disabled={!state.data.canWrite}
+                    onClick={() => setMessageOpen(true)}
+                    size="sm"
+                    variant="outline"
+                  >
+                    <PencilLine className="size-3.5" />
+                    新私信
+                  </Button>
+                </ListHeader>
+              ) : null}
+              <TopicFeed list={list} />
+            </>
+          )}
+        </div>
+        {reading ? (
+          // 外层只在从列表进入时滑入；切帖只重挂载阅读器（草稿按帖子从会话内记忆恢复），不露出底下的信息流。
+          <div className={cn('absolute inset-0 z-10 bg-surface', drawerFromRight)}>
+            <TopicReader key={reading.topicId} reading={reading} />
+          </div>
+        ) : null}
+      </div>
+      <NewMessageDialog onOpenChange={setMessageOpen} open={messageOpen} />
+    </div>
+  );
+}

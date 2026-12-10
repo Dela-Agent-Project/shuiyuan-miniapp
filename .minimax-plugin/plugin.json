@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "shuiyuan",
+  "displayName": "水源 · Shuiyuan",
+  "version": "0.3.0",
+  "description": "在 MiniMax Code 中连接水源社区，浏览、搜索和阅读帖子。",
+  "author": "Chang-Yo",
+  "icon": "icon.png",
+  "category": "Education",
+  "exampleQueries": ["打开水源社区"],
+  "apps": [],
+  "mcpServers": [],
+  "skills": []
+}
